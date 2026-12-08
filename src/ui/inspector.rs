@@ -31,7 +31,7 @@ pub fn build(s: &App, wave_size: Option<[f32; 2]>, k: &Kit) -> El {
 
     let art = match &s.artwork {
         Some((row_ix, img)) if *row_ix == r => el().size(ART, ART).radius(k.radius.lg).fill(c.layer_02).pixels(img.pixels()),
-        _ => el().size(ART, ART).radius(k.radius.lg).linear_gradient(2.4, &[(0.0, c.layer_02), (1.0, c.layer_04)]).center().child(rune::icon(&icons::COLLECTION, 40.0).color(c.icon_faint)),
+        _ => el().size(ART, ART).radius(k.radius.lg).linear_gradient(2.4, [(0.0, c.layer_02), (1.0, c.layer_04)]).center().child(rune::icon(&icons::COLLECTION, 40.0).color(c.icon_faint)),
     };
 
     // Title and artist edit in place on a double click, as the fields below do.

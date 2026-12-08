@@ -65,7 +65,7 @@ pub fn popover(s: &App, k: &Kit, layer: &mut Vec<El>) {
     let surface =
         popover::raised(k, col().key("filter-popover").w(280.0).max_h(460.0).min_h(0.0).padding(12.0).gap(10.0).child(head).child(body), k.radius.md).modal(true, |s: &mut App| s.filter_open = None);
     // Under the column's header when it's on screen, else under the Filter button.
-    let anchor = if s.shown_columns.borrow().iter().any(|c| *c == column) { column.as_str() } else { "filter-button" };
+    let anchor = if s.shown_columns.borrow().contains(&column) { column.as_str() } else { "filter-button" };
     layer.push(popover::anchored(k, surface, anchor, Placement::BottomStart, 4.0));
 }
 

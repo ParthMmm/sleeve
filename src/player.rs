@@ -10,6 +10,9 @@ use std::time::Instant;
 use rbl_deck::{Deck, DeckEvent, Engine};
 use rune::Waker;
 
+/// The audio output a worker is opening, and its log, or why it couldn't.
+type Opening = Receiver<Result<(Engine, Receiver<String>), rbl_deck::DeckError>>;
+
 #[derive(Default)]
 pub struct Player {
     engine: Option<Engine>,
@@ -27,7 +30,7 @@ pub struct Player {
     pub pos: f64,
     pub error: Option<String>,
     /// The audio output while a worker opens it, and a play asked for before it was ready.
-    opening: Option<Receiver<Result<(Engine, Receiver<String>), rbl_deck::DeckError>>>,
+    opening: Option<Opening>,
     queued: Option<(String, PathBuf, Option<f64>)>,
     waker: Option<Waker>,
     /// The deck's track is coming down from iCloud and will play when it lands.

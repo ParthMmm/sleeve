@@ -258,9 +258,9 @@ fn log(job: &Job, k: &Kit) -> El {
         row()
             .w_full()
             .gap(8.0)
-            .child(text(l.clock.clone()).font(mono.clone()).color(c.text_faint))
-            .child(text(tag).font(mono.clone()).color(ink))
-            .child(text(l.text.clone()).font(mono.clone()).color(if l.level == Level::Info { c.text_base } else { ink }).wrap().selectable(true).grow(1.0).min_w(0.0))
+            .child(text(l.clock.clone()).font(mono).color(c.text_faint))
+            .child(text(tag).font(mono).color(ink))
+            .child(text(l.text.clone()).font(mono).color(if l.level == Level::Info { c.text_base } else { ink }).wrap().selectable(true).grow(1.0).min_w(0.0))
     });
     let body = col().key(id.key("log-lines")).w_full().max_h(220.0).py(8.0).px(10.0).gap(3.0).scroll(rune::ScrollSpec { stick_bottom: true }).children(lines);
     let copy = rune_kit::Button::new("Copy log")
