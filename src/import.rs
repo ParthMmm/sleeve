@@ -171,7 +171,6 @@ pub fn run(store: &Store, dropped: &[PathBuf], into: Option<&Target>, added: &Mu
     })
 }
 
-
 /// The tracks an import added, shared between its job and the app.
 pub type Added = Arc<Mutex<Vec<Track>>>;
 

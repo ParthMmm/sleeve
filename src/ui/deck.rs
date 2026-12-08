@@ -246,20 +246,9 @@ pub fn build(s: &App, width: f32, k: &Kit) -> Option<El> {
         .on_press_tx(|s: &mut App, tx| s.toggle_deck(tx))
         .build(k)
         .key("deck-play");
-    let locate = IconButton::new(&icons::LOCATE)
-        .variant(IconButtonVariant::GhostMuted)
-        .label("Show in list")
-        .help("Show in list")
-        .on_press_tx(|s: &mut App, tx| s.locate_deck(tx))
-        .build(k)
-        .key("deck-locate");
-    let close = IconButton::new(&icons::CLOSE)
-        .variant(IconButtonVariant::GhostMuted)
-        .label("Stop and close the deck")
-        .help("Stop")
-        .on_press(|s: &mut App| s.close_deck())
-        .build(k)
-        .key("deck-close");
+    let locate =
+        IconButton::new(&icons::LOCATE).variant(IconButtonVariant::GhostMuted).label("Show in list").help("Show in list").on_press_tx(|s: &mut App, tx| s.locate_deck(tx)).build(k).key("deck-locate");
+    let close = IconButton::new(&icons::CLOSE).variant(IconButtonVariant::GhostMuted).label("Stop and close the deck").help("Stop").on_press(|s: &mut App| s.close_deck()).build(k).key("deck-close");
 
     let red = memory_colour();
     let mem = row()
@@ -284,9 +273,7 @@ pub fn build(s: &App, width: f32, k: &Kit) -> Option<El> {
     let readouts = row().gap(12.0).center_y().children(counter).child(clock).child(volume(s, k)).child(play).child(row().gap(0.0).child(locate).child(close));
     let lead = row().gap(12.0).center_y().min_w(0.0).shrink().child(art.key("deck-art")).child(names);
     let top = if width >= ONE_ROW_W {
-        col().w_full().child(
-            row().w_full().gap(12.0).center_y().child(lead).child(spacer()).child(controls).child(el().w(1.0).h(28.0).fill(c.border_muted)).child(readouts),
-        )
+        col().w_full().child(row().w_full().gap(12.0).center_y().child(lead).child(spacer()).child(controls).child(el().w(1.0).h(28.0).fill(c.border_muted)).child(readouts))
     } else {
         col().w_full().gap(10.0).child(row().w_full().gap(12.0).center_y().child(lead).child(spacer()).child(readouts)).child(controls)
     };
@@ -519,22 +506,20 @@ fn wave(s: &App, cues: &[Option<rbl_index::Cue>; 8], memory: &[rbl_index::Cue], 
         // jump there, or right-clicked to delete it; the line lets clicks through to the waveform.
         for (i, &cue) in memory.iter().enumerate() {
             let x = (f64::from(cue.position_ms) / total_ms).clamp(0.0, 1.0) as f32 * view_w;
-            strip = strip
-                .child(el().key(format!("deck-mem-line-{i}")).absolute(x - 0.5, 0.0).size(1.0, WAVE_H).fill(memory_colour().alpha(0.7)).inert())
-                .child(
-                    el().key(format!("deck-mem-{i}"))
-                        .absolute(x - 5.0, 0.0)
-                        .child(memory_mark())
-                        .role("button")
-                        .label(format!("Memory cue at {}", library::duration(cue.position_ms / 1000)))
-                        .help(format!("Memory cue at {} · right-click to delete", library::duration(cue.position_ms / 1000)))
-                        .on_press(move |s: &mut App| s.jump_to(cue.position_ms))
-                        .on_secondary_press(move |s: &mut App, press, _: &mut Tx| {
-                            if let Some(row) = s.deck_row() {
-                                crate::ui::menus::memory_cue_menu(s, row, cue, press);
-                            }
-                        }),
-                );
+            strip = strip.child(el().key(format!("deck-mem-line-{i}")).absolute(x - 0.5, 0.0).size(1.0, WAVE_H).fill(memory_colour().alpha(0.7)).inert()).child(
+                el().key(format!("deck-mem-{i}"))
+                    .absolute(x - 5.0, 0.0)
+                    .child(memory_mark())
+                    .role("button")
+                    .label(format!("Memory cue at {}", library::duration(cue.position_ms / 1000)))
+                    .help(format!("Memory cue at {} · right-click to delete", library::duration(cue.position_ms / 1000)))
+                    .on_press(move |s: &mut App| s.jump_to(cue.position_ms))
+                    .on_secondary_press(move |s: &mut App, press, _: &mut Tx| {
+                        if let Some(row) = s.deck_row() {
+                            crate::ui::menus::memory_cue_menu(s, row, cue, press);
+                        }
+                    }),
+            );
         }
     }
     strip = strip.child(el().key("deck-head").absolute(0.0, 0.0).size(2.0, WAVE_H).fill(screen_ink()).live_rect(&head).inert());
@@ -598,9 +583,8 @@ fn zoomed(s: &App, cues: &[Option<rbl_index::Cue>; 8], memory: &[rbl_index::Cue]
             world = world.child(el().key(format!("deck-zoom-tile-{i}")).absolute(left, 0.0).w(w).h_full().pixels(tile));
         }
     } else {
-        strip = strip.child(
-            row().w_full().h_full().center().inert().child(text(if total_ms > 0.0 { "Analyse this track to zoom in on it" } else { "" }).font(k.ty.small).color(screen_ink().alpha(0.5))),
-        );
+        strip =
+            strip.child(row().w_full().h_full().center().inert().child(text(if total_ms > 0.0 { "Analyse this track to zoom in on it" } else { "" }).font(k.ty.small).color(screen_ink().alpha(0.5))));
     }
     // The grid: a line per beat, brighter on the bar, with bar numbers along the top.
     let half = s.zoom_secs as f32 / 2.0 + 0.5;
@@ -619,7 +603,13 @@ fn zoomed(s: &App, cues: &[Option<rbl_index::Cue>; 8], memory: &[rbl_index::Cue]
             bar += 1;
             world = world.child(el().key(key).absolute(x - 0.75, 0.0).size(1.5, ZOOM_H).fill(screen_ink().alpha(0.55)));
             if (bar - 1) % every == 0 {
-                world = world.child(text(bar.to_string()).key(format!("deck-zoom-bar-{bar}")).font(rune::TextStyle { size: 10.0, ..k.ty.small_medium.features("'tnum' 1") }).color(screen_ink().alpha(0.7)).absolute(x + 4.0, 3.0));
+                world = world.child(
+                    text(bar.to_string())
+                        .key(format!("deck-zoom-bar-{bar}"))
+                        .font(rune::TextStyle { size: 10.0, ..k.ty.small_medium.features("'tnum' 1") })
+                        .color(screen_ink().alpha(0.7))
+                        .absolute(x + 4.0, 3.0),
+                );
             }
         } else if pps * 0.25 > 6.0 {
             // Beats only once they're far enough apart to read.
@@ -636,9 +626,16 @@ fn zoomed(s: &App, cues: &[Option<rbl_index::Cue>; 8], memory: &[rbl_index::Cue]
         }
         let ink = cue_colour(slot);
         let letter = char::from(b'A' + slot as u8).to_string();
-        world = world
-            .child(el().key(format!("deck-zoom-cue-{slot}")).absolute(x - 1.0, 0.0).w(2.0).h_full().fill(ink))
-            .child(row().key(format!("deck-zoom-flag-{slot}")).absolute(x + 1.0, ZOOM_H - 18.0).size(14.0, 14.0).radius(3.0).fill(ink).center().child(text(letter).font(rune::TextStyle { size: 10.0, ..k.ty.small_medium }).color(oklch(0.2, 0.02, 0.0))));
+        world = world.child(el().key(format!("deck-zoom-cue-{slot}")).absolute(x - 1.0, 0.0).w(2.0).h_full().fill(ink)).child(
+            row()
+                .key(format!("deck-zoom-flag-{slot}"))
+                .absolute(x + 1.0, ZOOM_H - 18.0)
+                .size(14.0, 14.0)
+                .radius(3.0)
+                .fill(ink)
+                .center()
+                .child(text(letter).font(rune::TextStyle { size: 10.0, ..k.ty.small_medium }).color(oklch(0.2, 0.02, 0.0))),
+        );
     }
     // Memory cues: a red line and a triangle at the top, as in rekordbox.
     for (i, cue) in memory.iter().enumerate() {
@@ -800,13 +797,7 @@ fn tempo_changes(mut world: El, beats: &[rbl_anlz::Beat], runs: &[crate::grid_ma
         } else {
             world = world.child(el().key(format!("{key}-line")).absolute(x0 - 1.0, 0.0).size(2.0, ZOOM_H).fill(ink.alpha(0.9)));
         }
-        let label = row()
-            .key(format!("{key}-label"))
-            .absolute(x0 + 5.0, 16.0)
-            .px(3.0)
-            .radius(3.0)
-            .fill(screen().alpha(0.75))
-            .child(text(format!("{from:.2} → {to:.2}")).font(style).color(ink));
+        let label = row().key(format!("{key}-label")).absolute(x0 + 5.0, 16.0).px(3.0).radius(3.0).fill(screen().alpha(0.75)).child(text(format!("{from:.2} → {to:.2}")).font(style).color(ink));
         world = world.child(label);
     }
     world

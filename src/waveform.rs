@@ -163,4 +163,3 @@ pub fn load_into(pixels: Pixels, share_root: std::path::PathBuf, analysis_path: 
         pixels.set(w as u32, h as u32, rgba);
     });
 }
-

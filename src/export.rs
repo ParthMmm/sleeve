@@ -46,14 +46,7 @@ pub fn sticks() -> Vec<Stick> {
 
 fn describe(device: rbl_devices::Device) -> Stick {
     let export = rbl_devices::inspect(&device.mount_point);
-    Stick {
-        name: device.name,
-        mount: device.mount_point,
-        free_bytes: device.free_bytes,
-        total_bytes: device.total_bytes,
-        file_system: device.file_system,
-        export,
-    }
+    Stick { name: device.name, mount: device.mount_point, free_bytes: device.free_bytes, total_bytes: device.total_bytes, file_system: device.file_system, export }
 }
 
 /// Conversion and probe results kept between exports, so a second export doesn't read every
@@ -132,7 +125,12 @@ pub fn run(store: &Arc<Store>, index: Arc<Index>, playlists: Vec<u64>, stick: Pa
     let needed: Vec<PathBuf> = selection
         .tracks
         .iter()
-        .filter(|t| matches!(plan.actions.get(&rbl_export::manifest::track_key(t.id, &t.source_path.to_string_lossy())), Some(rbl_export::estimate::AudioAction::Copy | rbl_export::estimate::AudioAction::Convert)))
+        .filter(|t| {
+            matches!(
+                plan.actions.get(&rbl_export::manifest::track_key(t.id, &t.source_path.to_string_lossy())),
+                Some(rbl_export::estimate::AudioAction::Copy | rbl_export::estimate::AudioAction::Convert)
+            )
+        })
         .map(|t| t.source_path.clone())
         .collect();
     match crate::icloud::fetch_all(&needed, rep) {
@@ -209,18 +207,8 @@ enum WriteFailure {
 
 fn write(selection: &Selection, stick: &Path, name: &str, volume: &VolumeIdentity, rep: &mut Reporter) -> Result<ExportReport, WriteFailure> {
     // A fresh HFS+ stick gets the hidden `.PIONEER` root, as rekordbox gives it.
-    let root = rbl_devices::list()
-        .into_iter()
-        .find(|d| d.mount_point == stick)
-        .and_then(|d| rbl_export::ExportRoot::for_file_system(&d.file_system));
-    let options = rbl_export::ExportOptions {
-        sync: Some(&selection.sync),
-        root,
-        keep_unlisted: true,
-        cache: CACHE.as_ref(),
-        expected_volume: Some(volume),
-        ..Default::default()
-    };
+    let root = rbl_devices::list().into_iter().find(|d| d.mount_point == stick).and_then(|d| rbl_export::ExportRoot::for_file_system(&d.file_system));
+    let options = rbl_export::ExportOptions { sync: Some(&selection.sync), root, keep_unlisted: true, cache: CACHE.as_ref(), expected_volume: Some(volume), ..Default::default() };
     let flag = rep.token().flag();
     // A stick pulled out mid-export stops it at once rather than leaving it to fail file by
     // file. The watcher asks the disk, so it runs on its own thread: a dying drive can be slow
@@ -368,14 +356,8 @@ impl Selection {
         let rows_of: Vec<Vec<u32>> = named.iter().map(|n| index.source_rows(&n.source)).collect();
         let loose_rows: Vec<u32> = held.loose.iter().filter_map(|&id| index.row_of_id(id)).collect();
 
-        let content_ids: Vec<String> = rows_of
-            .iter()
-            .flatten()
-            .chain(&loose_rows)
-            .map(|&row| index.ids.get(row as usize).copied().unwrap_or(0).to_string())
-            .collect::<BTreeSet<_>>()
-            .into_iter()
-            .collect();
+        let content_ids: Vec<String> =
+            rows_of.iter().flatten().chain(&loose_rows).map(|&row| index.ids.get(row as usize).copied().unwrap_or(0).to_string()).collect::<BTreeSet<_>>().into_iter().collect();
         let plain: Vec<u64> = named.iter().filter(|n| matches!(n.source, TrackSource::Playlist(_))).map(|n| n.id).collect();
         let my_tags = export_info::my_tags(conn).map_err(read)?;
         let extras = export_info::track_extras(conn, &content_ids).map_err(read)?;
@@ -426,13 +408,7 @@ impl Selection {
             let pl = index.playlists();
             for id in folders {
                 let Some(i) = pl.index_of(id) else { continue };
-                playlists.push(SourcePlaylist {
-                    id,
-                    name: pl.name(i).to_owned(),
-                    parent_id: parent_of.get(&id).copied().unwrap_or(0),
-                    folder: true,
-                    ..Default::default()
-                });
+                playlists.push(SourcePlaylist { id, name: pl.name(i).to_owned(), parent_id: parent_of.get(&id).copied().unwrap_or(0), folder: true, ..Default::default() });
             }
         }
         // The exporter numbers siblings in the order given, so give them the tree's order.
@@ -467,12 +443,7 @@ impl Held {
             return none;
         }
         let pl = index.playlists();
-        let playlists = manifest
-            .playlists
-            .iter()
-            .filter(|p| !p.folder && !p.device_only && p.library_id != 0 && pl.index_of(p.library_id).is_some())
-            .map(|p| p.library_id)
-            .collect();
+        let playlists = manifest.playlists.iter().filter(|p| !p.folder && !p.device_only && p.library_id != 0 && pl.index_of(p.library_id).is_some()).map(|p| p.library_id).collect();
         Held { playlists, loose: manifest.loose, automatic: record.is_some_and(|r| r.automatic) }
     }
 }
@@ -521,11 +492,7 @@ fn leaves(index: &Index, ids: &[u64]) -> (Vec<Named>, Vec<u64>) {
 fn tree(index: &Index) -> Vec<SyncNode> {
     let pl = index.playlists();
     (0..pl.len())
-        .map(|i| SyncNode {
-            id: pl.ids[i],
-            parent: pl.parent.get(i).and_then(|&p| pl.ids.get(p as usize)).copied().unwrap_or(0),
-            attribute: pl.attribute.get(i).copied().unwrap_or(0),
-        })
+        .map(|i| SyncNode { id: pl.ids[i], parent: pl.parent.get(i).and_then(|&p| pl.ids.get(p as usize)).copied().unwrap_or(0), attribute: pl.attribute.get(i).copied().unwrap_or(0) })
         .collect()
 }
 
@@ -785,23 +752,13 @@ mod tests {
         // A second playlist is added beside the first, not in its place.
         let outcome = export(&store, &index, vec![second], &stick.0, false);
         assert!(matches!(outcome, Outcome::Completed(_)), "{outcome:?}");
-        let both: HashSet<u32> = [first, second]
-            .iter()
-            .flat_map(|&id| index.source_rows(&TrackSource::Playlist(index.playlists().index_of(id).unwrap())))
-            .collect();
+        let both: HashSet<u32> = [first, second].iter().flat_map(|&id| index.source_rows(&TrackSource::Playlist(index.playlists().index_of(id).unwrap()))).collect();
         let seen = rbl_devices::inspect(&stick.0).unwrap();
         assert_eq!((seen.tracks, seen.playlists), (both.len(), 2));
 
         // The volume list reads what's on a stick.
-        let device = rbl_devices::Device {
-            name: "KINGSTON".into(),
-            mount_point: stick.0.clone(),
-            total_bytes: 0,
-            free_bytes: 0,
-            file_system: String::new(),
-            removable: true,
-            volume_id: String::new(),
-        };
+        let device =
+            rbl_devices::Device { name: "KINGSTON".into(), mount_point: stick.0.clone(), total_bytes: 0, free_bytes: 0, file_system: String::new(), removable: true, volume_id: String::new() };
         let listed = describe(device);
         assert_eq!(listed.export.map(|e| e.tracks), Some(both.len()));
 

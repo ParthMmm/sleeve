@@ -53,13 +53,8 @@ pub fn build(s: &App, cx: &mut Cx<App>, k: &Kit, frame: f32, layer: &mut Vec<El>
 
 /// The Sleeve menu: the build, updates, help and Exit.
 fn menu(s: &App, k: &Kit, layer: &mut Vec<El>) -> El {
-    let trigger = Button::new("Sleeve")
-        .variant(ButtonVariant::Ghost)
-        .control_size(ControlSize::Small)
-        .help("Updates, help and Exit")
-        .on_press(|s: &mut App| s.app_menu ^= true)
-        .build(k)
-        .key("app-menu-button");
+    let trigger =
+        Button::new("Sleeve").variant(ButtonVariant::Ghost).control_size(ControlSize::Small).help("Updates, help and Exit").on_press(|s: &mut App| s.app_menu ^= true).build(k).key("app-menu-button");
     let build = crate::update::this_build().map_or_else(|| "Built by hand".to_owned(), |b| format!("Sleeve build {b}"));
     let notes = crate::update::this_build().map_or_else(|| crate::update::RELEASE_PAGE.to_owned(), |b| format!("https://github.com/alii/sleeve/releases/tag/build-{b}"));
     Menu::new("app-menu")

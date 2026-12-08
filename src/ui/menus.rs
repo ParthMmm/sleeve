@@ -118,9 +118,7 @@ pub fn build(s: &App, new_at: Option<[f32; 4]>, k: &Kit, layer: &mut Vec<El>) {
     let menu = match &open.what {
         Context::Tracks(ids) => tracks(s, ids, open.sub, menu),
         Context::Playlist(id) => playlist(s, *id, menu),
-        Context::New => menu
-            .item(act("New playlist", |s, _| s.new_playlist(None, false, Vec::new())))
-            .item(act("New folder", |s, _| s.new_playlist(None, true, Vec::new()))),
+        Context::New => menu.item(act("New playlist", |s, _| s.new_playlist(None, false, Vec::new()))).item(act("New folder", |s, _| s.new_playlist(None, true, Vec::new()))),
         Context::Stick(mount) => stick(s, mount, menu),
         Context::HotCue(slot) => hot_cue(s, *slot, menu),
         Context::MemoryCue(row, cue) => memory_cue(*row, *cue, menu),
@@ -188,9 +186,7 @@ fn stick(s: &App, mount: &std::path::Path, menu: Menu) -> Menu {
     let export_all = if busy { format!("Export all playlists to {} (exporting…)", stick.name) } else { format!("Export all playlists to {}", stick.name) };
     let eject = if busy { format!("Eject {} (exporting…)", stick.name) } else { format!("Eject {}", stick.name) };
     let (to, out) = (mount.to_owned(), mount.to_owned());
-    menu.item(act(export_all, move |s, _| s.export(all.clone(), to.clone())).disabled(busy || none))
-        .separator()
-        .item(act(eject, move |s, _| s.eject(out.clone())).disabled(busy))
+    menu.item(act(export_all, move |s, _| s.export(all.clone(), to.clone())).disabled(busy || none)).separator().item(act(eject, move |s, _| s.eject(out.clone())).disabled(busy))
 }
 
 fn hot_cue(s: &App, slot: u8, menu: Menu) -> Menu {

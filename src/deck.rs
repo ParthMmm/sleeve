@@ -1,7 +1,6 @@
 //! The deck: what's playing, its waveform and its hot cues. It follows the track on the deck,
 //! not the selection, so picking other tracks never hides what you're listening to.
 
-
 use rbl_index::{Cue, Row};
 use rune::{Pixels, Tx};
 

@@ -14,9 +14,9 @@
 
 use std::io::Write as _;
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use rune::Waker;
@@ -198,9 +198,11 @@ pub enum Phase {
     /// Stop was pressed and the worker hasn't finished winding down yet.
     Stopping,
     /// Finished, at this many seconds on the app clock.
-    Done { outcome: Outcome, at: f64 },
+    Done {
+        outcome: Outcome,
+        at: f64,
+    },
 }
-
 
 #[derive(Clone, Debug)]
 pub struct Job {
@@ -357,7 +359,6 @@ impl Jobs {
         self.list.iter().find(|j| j.id == id)
     }
 
-
     /// Starts `work` on its own thread. Whatever it returns becomes the job's outcome. If it
     /// panics, the job fails with a message rather than taking the app down.
     pub fn spawn<F>(&mut self, kind: JobKind, title: impl Into<String>, work: F) -> JobId
@@ -369,18 +370,7 @@ impl Jobs {
         let cancel = CancelToken::default();
         let title = title.into();
         let started = Instant::now();
-        self.list.push(Job {
-            id,
-            kind,
-            title: title.clone(),
-            detail: String::new(),
-            done: 0,
-            total: None,
-            phase: Phase::Running,
-            log: Vec::new(),
-            started,
-            cancel: cancel.clone(),
-        });
+        self.list.push(Job { id, kind, title: title.clone(), detail: String::new(), done: 0, total: None, phase: Phase::Running, log: Vec::new(), started, cancel: cancel.clone() });
         self.note(id, Level::Info, format!("Started: {title}"));
         let log = self.logger(id, kind, started);
         let mut rep = Reporter { id, tx: self.tx.clone(), waker: self.waker.clone(), cancel, last: None, log };
@@ -545,9 +535,13 @@ fn local_now() -> (Tm, u32) {
     // SAFETY: both pointers are to live locals of the right type, and both functions are
     // thread-safe. Windows' `tm` is just the first nine fields, so the rest stay zero.
     #[cfg(not(windows))]
-    unsafe { localtime_r(&secs, &mut tm) };
+    unsafe {
+        localtime_r(&secs, &mut tm)
+    };
     #[cfg(windows)]
-    unsafe { _localtime64_s(&mut tm, &secs) };
+    unsafe {
+        _localtime64_s(&mut tm, &secs)
+    };
     (tm, now.subsec_millis())
 }
 

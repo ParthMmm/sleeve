@@ -94,12 +94,14 @@ fn worth_retrying(e: &DownloadError) -> bool {
     match e {
         DownloadError::StillInCloud => true,
         DownloadError::Stopped => false,
-        DownloadError::Io(e) => matches!(
-            e.raw_os_error(),
-            // EINTR, EIO, EAGAIN, ENETDOWN, ENETUNREACH, ENETRESET, ECONNABORTED, ECONNRESET,
-            // ENOTCONN, ETIMEDOUT, EHOSTDOWN, EHOSTUNREACH
-            Some(4 | 5 | 35 | 50 | 51 | 52 | 53 | 54 | 57 | 60 | 64 | 65)
-        ) || matches!(e.kind(), std::io::ErrorKind::TimedOut | std::io::ErrorKind::Interrupted),
+        DownloadError::Io(e) => {
+            matches!(
+                e.raw_os_error(),
+                // EINTR, EIO, EAGAIN, ENETDOWN, ENETUNREACH, ENETRESET, ECONNABORTED, ECONNRESET,
+                // ENOTCONN, ETIMEDOUT, EHOSTDOWN, EHOSTUNREACH
+                Some(4 | 5 | 35 | 50 | 51 | 52 | 53 | 54 | 57 | 60 | 64 | 65)
+            ) || matches!(e.kind(), std::io::ErrorKind::TimedOut | std::io::ErrorKind::Interrupted)
+        }
     }
 }
 
@@ -109,12 +111,7 @@ fn worth_retrying(e: &DownloadError) -> bool {
 ///
 /// A failure that might be brief, like a timeout, is tried again a few times, waiting a bit
 /// longer each time. `retrying` hears about each one: the try that failed, why, and the wait.
-pub fn download(
-    path: &Path,
-    stop: impl Fn() -> bool,
-    mut progress: impl FnMut(u64, u64),
-    mut retrying: impl FnMut(u32, &DownloadError, std::time::Duration),
-) -> Result<(), DownloadError> {
+pub fn download(path: &Path, stop: impl Fn() -> bool, mut progress: impl FnMut(u64, u64), mut retrying: impl FnMut(u32, &DownloadError, std::time::Duration)) -> Result<(), DownloadError> {
     let mut attempt = 1;
     loop {
         match download_once(path, &stop, &mut progress) {

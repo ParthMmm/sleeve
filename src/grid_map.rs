@@ -370,7 +370,17 @@ mod tests {
 
     /// Eight beats at 120 BPM, eight speeding up a beat at a time, then eight at 128.
     fn ramp() -> Vec<Beat> {
-        let tempos: Vec<f64> = (0..24).map(|i| if i < 8 { 120.0 } else if i < 16 { 120.0 + (i - 7) as f64 * 8.0 / 9.0 } else { 128.0 }).collect();
+        let tempos: Vec<f64> = (0..24)
+            .map(|i| {
+                if i < 8 {
+                    120.0
+                } else if i < 16 {
+                    120.0 + (i - 7) as f64 * 8.0 / 9.0
+                } else {
+                    128.0
+                }
+            })
+            .collect();
         grid_of(&tempos)
     }
 

@@ -417,7 +417,9 @@ mod probe {
         let e = rbl_deck::Engine::new(&sink).unwrap();
         e.load_as(rbl_deck::Deck::A, std::path::Path::new(&path), 1);
         for _ in 0..50 {
-            if e.snapshot().a.loaded { break }
+            if e.snapshot().a.loaded {
+                break;
+            }
             std::thread::sleep(std::time::Duration::from_millis(50));
         }
         e.seek_ms(rbl_deck::Deck::A, 60_000.0);
@@ -425,7 +427,16 @@ mod probe {
         for _ in 0..8 {
             std::thread::sleep(std::time::Duration::from_millis(250));
             let s = e.snapshot();
-            println!("pos {} playing {} rate {} gain {} peaks {:?} rms {:?} health {:?}", s.a.position_frames, s.a.playing, s.sample_rate, e.master().gain(), e.master().peaks(), e.master().rms(), e.audio_health());
+            println!(
+                "pos {} playing {} rate {} gain {} peaks {:?} rms {:?} health {:?}",
+                s.a.position_frames,
+                s.a.playing,
+                s.sample_rate,
+                e.master().gain(),
+                e.master().peaks(),
+                e.master().rms(),
+                e.audio_health()
+            );
         }
     }
 }

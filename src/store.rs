@@ -50,11 +50,7 @@ pub struct Store {
 impl Store {
     pub fn new(location: LibraryLocation) -> Store {
         // A demo library's backups go beside it, never among the real library's.
-        let dir = if location.is_real_install {
-            app_dir().join("Backups")
-        } else {
-            location.share_root.with_file_name("sleeve-backups")
-        };
+        let dir = if location.is_real_install { app_dir().join("Backups") } else { location.share_root.with_file_name("sleeve-backups") };
         Store::new_in(location, dir)
     }
 
