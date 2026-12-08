@@ -171,7 +171,7 @@ impl Logger {
         self.log(Level::Error, text.into());
     }
     fn log(&self, level: Level, text: String) {
-        let line = LogLine { clock: clock(), secs: self.started.elapsed().as_secs_f64(), level, text };
+        let line = LogLine { clock: clock(), secs: crate::clock::since(self.started), level, text };
         self.file.write(self.id, self.kind, &line);
         if self.tx.send(Event::Log { id: self.id, line }).is_ok()
             && let Some(w) = &self.waker
@@ -342,7 +342,7 @@ impl Jobs {
     fn note(&mut self, id: JobId, level: Level, text: String) {
         let file = self.file.clone();
         if let Some(j) = self.list.iter_mut().find(|j| j.id == id) {
-            let line = LogLine { clock: clock(), secs: j.started.elapsed().as_secs_f64(), level, text };
+            let line = LogLine { clock: clock(), secs: crate::clock::since(j.started), level, text };
             file.write(id, j.kind, &line);
             j.push(line);
         }
@@ -462,7 +462,7 @@ impl Jobs {
 
     fn finish(&mut self, id: JobId, outcome: Outcome, now: f64) {
         if let Some(j) = self.get(id) {
-            let took = j.started.elapsed().as_secs_f64();
+            let took = crate::clock::since(j.started);
             let (level, how, m) = match &outcome {
                 Outcome::Completed(m) => (Level::Info, "Finished", m),
                 Outcome::Stopped(m) => (Level::Info, "Stopped", m),
@@ -492,8 +492,10 @@ impl Jobs {
 
 /// The local time of day, "14:12:15.123".
 fn clock() -> String {
-    let (tm, ms) = local_now();
-    format!("{:02}:{:02}:{:02}.{ms:03}", tm.tm_hour, tm.tm_min, tm.tm_sec)
+    crate::clock::time_of_day(|| {
+        let (tm, ms) = local_now();
+        format!("{:02}:{:02}:{:02}.{ms:03}", tm.tm_hour, tm.tm_min, tm.tm_sec)
+    })
 }
 
 /// The local date, "2026-11-07".

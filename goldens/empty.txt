@@ -1,0 +1,150 @@
+#0	group	-	-	-	0,0,1280,800	#121212ff	-	1.00
+ shell	group	shell	-	-	0,0,1280,800	#080808ff	-	1.00
+  split	group	split	-	-	0,0,1280,800	#00000000	-	1.00
+   sidebar-pane	region	sidebar-pane	Sidebar	-	0,0,240,800	#00000000	-	1.00
+    pane-content	group	pane-content	-	-	0,0,240,800	#00000000	-	1.00
+     sidebar-titlebar	group	sidebar-titlebar	-	-	8,0,224,56	#00000000	-	1.00
+      sidebar-titlebar-clear	group	sidebar-titlebar-clear	-	-	8,32,0,0	#00000000	-	1.00
+      sidebar-spacer	group	sidebar-spacer	-	-	8,32,188,0	#00000000	-	1.00
+      sidebar-toggle-slot	group	sidebar-toggle-slot	-	-	204,32,28,0	#00000000	-	1.00
+     pane-body	group	pane-body	-	-	8,56,224,744	#00000000	-	1.00
+      sidebar	group	sidebar	-	-	8,56,224,744	#00000000	-	1.00
+       sidebar-header	group	sidebar-header	-	-	8,56,224,38	#00000000	-	1.00
+        nav-collection	listitem	nav-collection	Collection	-	8,56,224,30	#ffffff1a	-	1.00
+         icon	icon	icon	-	-	16,63,16,16	#00000000	#dbdbdbff	1.00
+         label	text	label	-	Collection	38,61,159.1,20	#00000000	#fafafaff	1.00
+         detail	text	detail	-	240	203.1,65,20.9,12	#00000000	#808080ff	1.00
+       sidebar-scroll	group	sidebar-scroll	-	-	8,94,224,706	#00000000	-	1.00
+        sidebar-list	list	sidebar-list	Library	-	8,94,224,276	#00000000	-	1.00
+         nav-playlists	group	nav-playlists	Playlists	-	8,94,224,268	#00000000	-	1.00
+          section-header	button	section-header	Playlists	-	8,94,224,28	#00000000	-	1.00
+           section-title	group	section-title	-	-	16,99,74.8,18	#00000000	-	1.00
+            #0	text	-	-	Playlists	16,99,47.3,18	#00000000	#aeaeaeff	1.00
+            count	text	count	-	8	67.3,99,7.6,18	#00000000	#808080ff	1.00
+            disclosure	icon	disclosure	-	-	78.8,102,12,12	#00000000	#5c5c5cff	1.00
+           spacer	group	spacer	-	-	90.8,108,117.7,0	#00000000	-	1.00
+           nav-new	button	nav-new	New playlist or folder	-	208.5,98,20,20	#00000000	-	1.00
+            icon	icon	icon	-	-	210.5,100,16,16	#00000000	#808080ff	1.00
+          nav-pl-900000	listitem	nav-pl-900000	Playlist 0	-	8,124,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,130,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 0	38,128,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,132,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900001	listitem	nav-pl-900001	Playlist 1	-	8,154,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,160,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 1	38,158,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,162,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900002	listitem	nav-pl-900002	Playlist 2	-	8,184,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,190,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 2	38,188,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,192,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900003	listitem	nav-pl-900003	Playlist 3	-	8,214,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,220,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 3	38,218,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,222,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900004	listitem	nav-pl-900004	Playlist 4	-	8,244,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,250,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 4	38,248,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,252,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900005	listitem	nav-pl-900005	Playlist 5	-	8,274,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,280,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 5	38,278,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,282,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900006	listitem	nav-pl-900006	Playlist 6	-	8,304,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,310,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 6	38,308,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,312,13.8,12	#00000000	#808080ff	1.00
+          nav-pl-900007	listitem	nav-pl-900007	Playlist 7	-	8,334,224,28	#00000000	-	1.00
+           icon	icon	icon	-	-	16,340,16,16	#00000000	#808080ff	1.00
+           label	text	label	-	Playlist 7	38,338,166.2,20	#00000000	#aeaeaeff	1.00
+           detail	text	detail	-	24	210.2,342,13.8,12	#00000000	#808080ff	1.00
+    pane-open-main	group	pane-open-main	-	-	0,0,0,0	#00000000	-	1.00
+    pane-open	group	pane-open	-	-	0,0,0,0	#00000000	-	1.00
+    sidebar-grip	separator	sidebar-grip	Resize sidebar	-	234,0,6,800	#00000000	-	0.02
+   main-column	group	main-column	-	-	240,0,1040,800	#00000000	-	1.00
+    titlebar-strip	group	titlebar-strip	-	-	240,0,1040,8	#00000000	-	1.00
+    main-row	group	main-row	-	-	240,8,1040,792	#00000000	-	1.00
+     main-pane	main	main-pane	-	-	240,8,740,784	#161616ff	-	1.00
+      toolbar	toolbar	toolbar	-	-	240,8,740,48	#00000000	-	1.00
+       leading	group	leading	-	-	252,21.5,67.3,21	#00000000	-	1.00
+        toolbar-title	text	toolbar-title	-	Collection	252,21.5,67.3,21	#00000000	#fafafaff	1.00
+       spacer	group	spacer	-	-	327.3,32,202.2,0	#00000000	-	1.00
+       trailing	group	trailing	-	-	537.5,18,430.5,28	#00000000	-	1.00
+        #0	group	-	-	-	537.5,18,430.5,28	#00000000	-	1.00
+         #0	group	-	-	-	537.5,20,145.2,24	#00000000	-	1.00
+          analyse	button	analyse	All analysed	-	537.5,20,121.2,24	#00000000	-	1.00
+           icon	icon	icon	-	-	549.5,24,16,16	#00000000	#fafafaff	1.00
+           analyse-label	text	analyse-label	All analysed	All analysed	571.5,22,75.2,20	#00000000	-	1.00
+            analyse-label.13	group	analyse-label.13	-	-	571.5,22,9.3,20	#00000000	-	1.00
+             analyse-label.13.s	group	analyse-label.13.s	-	-	571.5,22,9.3,20	#00000000	-	1.00
+              analyse-label.13.t	text	analyse-label.13.t	-	A	571.5,22,9.3,20	#00000000	#fafafaff	1.00
+            analyse-label.14	group	analyse-label.14	-	-	580.7,22,3.3,20	#00000000	-	1.00
+             analyse-label.14.s	group	analyse-label.14.s	-	-	580.7,22,3.3,20	#00000000	-	1.00
+              analyse-label.14.t	text	analyse-label.14.t	-	l	580.7,22,3.3,20	#00000000	#fafafaff	1.00
+            analyse-label.15	group	analyse-label.15	-	-	584,22,3.3,20	#00000000	-	1.00
+             analyse-label.15.s	group	analyse-label.15.s	-	-	584,22,3.3,20	#00000000	-	1.00
+              analyse-label.15.t	text	analyse-label.15.t	-	l	584,22,3.3,20	#00000000	#fafafaff	1.00
+            analyse-label.16	group	analyse-label.16	-	-	587.3,22,3.4,20	#00000000	-	1.00
+             analyse-label.16.s	group	analyse-label.16.s	-	-	587.3,22,3.4,20	#00000000	-	1.00
+              analyse-label.16.t	text	analyse-label.16.t	-	 	587.3,22,3.4,20	#00000000	#fafafaff	1.00
+            analyse-label.17	group	analyse-label.17	-	-	590.6,22,7.4,20	#00000000	-	1.00
+             analyse-label.17.s	group	analyse-label.17.s	-	-	590.6,22,7.4,20	#00000000	-	1.00
+              analyse-label.17.t	text	analyse-label.17.t	-	a	590.6,22,7.4,20	#00000000	#fafafaff	1.00
+            analyse-label.18	group	analyse-label.18	-	-	598,22,7.8,20	#00000000	-	1.00
+             analyse-label.18.s	group	analyse-label.18.s	-	-	598,22,7.8,20	#00000000	-	1.00
+              analyse-label.18.t	text	analyse-label.18.t	-	n	598,22,7.8,20	#00000000	#fafafaff	1.00
+            analyse-label.19	group	analyse-label.19	-	-	605.8,22,7.4,20	#00000000	-	1.00
+             analyse-label.19.s	group	analyse-label.19.s	-	-	605.8,22,7.4,20	#00000000	-	1.00
+              analyse-label.19.t	text	analyse-label.19.t	-	a	605.8,22,7.4,20	#00000000	#fafafaff	1.00
+            analyse-label.20	group	analyse-label.20	-	-	613.2,22,3.4,20	#00000000	-	1.00
+             analyse-label.20.s	group	analyse-label.20.s	-	-	613.2,22,3.4,20	#00000000	-	1.00
+              analyse-label.20.t	text	analyse-label.20.t	-	l	613.2,22,3.4,20	#00000000	#fafafaff	1.00
+            analyse-label.21	group	analyse-label.21	-	-	616.6,22,7.5,20	#00000000	-	1.00
+             analyse-label.21.s	group	analyse-label.21.s	-	-	616.6,22,7.5,20	#00000000	-	1.00
+              analyse-label.21.t	text	analyse-label.21.t	-	y	616.6,22,7.5,20	#00000000	#fafafaff	1.00
+            analyse-label.22	group	analyse-label.22	-	-	624.1,22,7,20	#00000000	-	1.00
+             analyse-label.22.s	group	analyse-label.22.s	-	-	624.1,22,7,20	#00000000	-	1.00
+              analyse-label.22.t	text	analyse-label.22.t	-	s	624.1,22,7,20	#00000000	#fafafaff	1.00
+            analyse-label.23	group	analyse-label.23	-	-	631.1,22,7.6,20	#00000000	-	1.00
+             analyse-label.23.s	group	analyse-label.23.s	-	-	631.1,22,7.6,20	#00000000	-	1.00
+              analyse-label.23.t	text	analyse-label.23.t	-	e	631.1,22,7.6,20	#00000000	#fafafaff	1.00
+            analyse-label.24	group	analyse-label.24	-	-	638.7,22,8,20	#00000000	-	1.00
+             analyse-label.24.s	group	analyse-label.24.s	-	-	638.7,22,8,20	#00000000	-	1.00
+              analyse-label.24.t	text	analyse-label.24.t	-	d	638.7,22,8,20	#00000000	#fafafaff	1.00
+          analyse-menu-trigger	group	analyse-menu-trigger	-	-	658.7,20,24,24	#00000000	-	1.00
+           analyse-more	button	analyse-more	More analysis	-	658.7,20,24,24	#00000000	-	1.00
+            icon	icon	icon	-	-	662.7,24,16,16	#00000000	#808080ff	1.00
+         filter-menu-trigger	group	filter-menu-trigger	-	-	690.7,20,77.3,24	#00000000	-	1.00
+          filter-button	button	filter-button	Filter	-	690.7,20,77.3,24	#00000000	-	1.00
+           icon	icon	icon	-	-	702.7,24,16,16	#00000000	#fafafaff	1.00
+           label	text	label	-	Filter	724.7,22,31.3,20	#00000000	#fafafaff	1.00
+         search	textbox	search	-	-	776,18,160,28	#161616ff	-	1.00
+          value	group	value	-	-	776,18,124,28	#00000000	-	1.00
+           leading	group	leading	-	-	776,24,24,16	#00000000	-	1.00
+            #0	icon	-	-	-	784,24,16,16	#00000000	#808080ff	1.00
+           input	textbox	input	Search	zzzz nothing	806,24,94,16	#00000000	#fafafaff	1.00
+          action	button	action	Clear	-	908,18,28,28	#00000000	-	1.00
+           #0	icon	-	-	-	914,24,16,16	#00000000	#808080ff	1.00
+         inspector-toggle	button	inspector-toggle	Hide details	-	944,20,24,24	#ffffff1a	-	1.00
+          icon	icon	icon	-	-	948,24,16,16	#00000000	#dbdbdbff	1.00
+      main	group	main	-	-	240,56,740,736	#00000000	-	1.00
+       #0	group	-	-	-	240,56,740,704	#00000000	-	1.00
+        empty	group	empty	-	-	513,375,194,66	#00000000	-	1.00
+         #0	icon	-	-	-	599,375,22,22	#00000000	#5c5c5cff	1.00
+         #1	text	-	-	Nothing matches your search	518.8,403,182.4,20	#00000000	#fafafaff	1.00
+         #2	text	-	-	Try fewer words, or clear the search.	513,429,194,12	#00000000	#aeaeaeff	1.00
+       statusbar	group	statusbar	-	-	240,760,740,32	#00000000	-	1.00
+        #0	group	-	-	-	252,770,81.4,12	#00000000	-	1.00
+         status-summary	text	status-summary	-	0 tracks · 0 min	252,770,81.4,12	#00000000	#aeaeaeff	1.00
+        #1	group	-	-	-	345.4,776,610.6,0	#00000000	-	1.00
+        status-jobs	group	status-jobs	-	-	968,776,0,0	#00000000	-	1.00
+     inspector-pane	region	inspector-pane	Inspector	-	980,8,300,792	#00000000	-	1.00
+      pane-content	group	pane-content	-	-	980,8,300,792	#00000000	-	1.00
+       pane-body	group	pane-body	-	-	980,8,300,792	#00000000	-	1.00
+        inspector-empty	group	inspector-empty	-	-	980,8,300,792	#00000000	-	1.00
+         #0	icon	-	-	-	1120,384,20,20	#00000000	#5c5c5cff	1.00
+         #1	text	-	-	Select a track to see its details	1049.8,412,160.4,12	#00000000	#808080ff	1.00
+      pane-open	group	pane-open	-	-	980,8,0,0	#00000000	-	1.00
+      pane-open-main	group	pane-open-main	-	-	980,8,0,0	#00000000	-	1.00
+      inspector-grip	separator	inspector-grip	Resize inspector	-	980,8,6,792	#00000000	-	0.02
+  sidebar-toggle	button	sidebar-toggle	Hide sidebar	-	204,18,28,28	#00000000	-	1.00
+   icon	icon	icon	-	-	210,24,16,16	#00000000	#808080ff	1.00

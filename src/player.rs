@@ -91,7 +91,7 @@ impl Anchor {
         if !self.moving || total_ms <= 0.0 {
             return self.pos;
         }
-        (self.pos + self.at.elapsed().as_secs_f64() * 1000.0 / total_ms).min(1.0)
+        (self.pos + crate::clock::since(self.at) * 1000.0 / total_ms).min(1.0)
     }
 }
 

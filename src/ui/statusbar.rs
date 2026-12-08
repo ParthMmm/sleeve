@@ -240,7 +240,7 @@ pub fn activity(s: &App, k: &Kit) -> Option<El> {
 
 /// How long a running job has been going: "0:42".
 fn elapsed(job: &Job) -> String {
-    let secs = job.started.elapsed().as_secs() as u32;
+    let secs = crate::clock::since(job.started) as u32;
     format!("running {}", crate::library::duration(secs))
 }
 

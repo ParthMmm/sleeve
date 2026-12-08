@@ -489,7 +489,7 @@ impl App {
         ((at / 1000.0) as u32, ((total - at) / 1000.0).max(0.0) as u32, grid.0, grid.1)
     }
 
-    fn land(&mut self, result: Result<Loaded, library::LoadError>) {
+    pub(crate) fn land(&mut self, result: Result<Loaded, library::LoadError>) {
         self.lib = match result {
             Ok(l) => LibState::Ready(l),
             Err(e) => LibState::Failed(e.to_string()),

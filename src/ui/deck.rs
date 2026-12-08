@@ -105,7 +105,7 @@ fn slide(s: &App, total_ms: f64, view_w: f32) -> rune::Tween<[f32; 2]> {
 /// anchor itself, or it would trail the music until the next anchor.
 fn glided(s: &App, secs: f64) -> f64 {
     let a = s.player.anchor;
-    if a.moving { a.at.elapsed().as_secs_f64().min(secs) } else { 0.0 }
+    if a.moving { crate::clock::since(a.at).min(secs) } else { 0.0 }
 }
 
 /// The playhead, `line` points wide, and its veil across a strip `w` by `h`.
