@@ -28,12 +28,7 @@ pub enum Confirm {
 impl App {
     /// Runs one change to the library as a job. `doing` names it for its chip ("Renaming
     /// Warm up"), `done` for when it's finished.
-    pub(crate) fn change<T: Send + 'static>(
-        &mut self,
-        doing: String,
-        done: String,
-        change: impl FnOnce(&mut Writer) -> rbl_db::Result<T> + Send + 'static,
-    ) -> Option<(JobId, Slot<T>)> {
+    pub(crate) fn change<T: Send + 'static>(&mut self, doing: String, done: String, change: impl FnOnce(&mut Writer) -> rbl_db::Result<T> + Send + 'static) -> Option<(JobId, Slot<T>)> {
         let l = self.loaded()?;
         let store = l.store.clone();
         let slot: Slot<T> = Arc::default();

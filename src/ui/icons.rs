@@ -4,11 +4,8 @@ use rune::Icon;
 
 pub use rune_theme_opencode::icons::{CHECK, CLOSE, MAGNIFYING_GLASS as SEARCH, STOP, WARNING};
 
-pub static COLLECTION: Icon = Icon {
-    name: "sleeve-collection",
-    view: 16.0,
-    body: r#"<circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/>"#,
-};
+pub static COLLECTION: Icon =
+    Icon { name: "sleeve-collection", view: 16.0, body: r#"<circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/>"# };
 
 pub static PLAYLIST: Icon = Icon {
     name: "sleeve-playlist",
@@ -34,11 +31,8 @@ pub static USB: Icon = Icon {
     body: r#"<rect x="4.75" y="6.25" width="6.5" height="7" rx="1.25" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M6 6.25V2.75H10V6.25" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/><path d="M7.25 4.25V4.75M8.75 4.25V4.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>"#,
 };
 
-pub static WAVE: Icon = Icon {
-    name: "sleeve-wave",
-    view: 16.0,
-    body: r#"<path d="M2.5 8H3.5M5 5.5V10.5M7 3.5V12.5M9 5V11M11 6.5V9.5M12.5 8H13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>"#,
-};
+pub static WAVE: Icon =
+    Icon { name: "sleeve-wave", view: 16.0, body: r#"<path d="M2.5 8H3.5M5 5.5V10.5M7 3.5V12.5M9 5V11M11 6.5V9.5M12.5 8H13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>"# };
 
 pub static PLAY: Icon = Icon {
     name: "sleeve-play",
@@ -76,11 +70,7 @@ pub static UPDATE: Icon = Icon {
     body: r#"<circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M8 10.75V5.5M5.75 7.5L8 5.25L10.25 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>"#,
 };
 
-pub static PLUS: Icon = Icon {
-    name: "sleeve-plus",
-    view: 16.0,
-    body: r#"<path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>"#,
-};
+pub static PLUS: Icon = Icon { name: "sleeve-plus", view: 16.0, body: r#"<path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>"# };
 
 pub static EJECT: Icon = Icon {
     name: "sleeve-eject",
@@ -100,8 +90,5 @@ pub static SPEAKER_MUTED: Icon = Icon {
     body: r#"<path d="M2.75 6.25H5L8.25 3.5V12.5L5 9.75H2.75Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/><path d="M10.5 6.25L13.75 9.75M13.75 6.25L10.5 9.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>"#,
 };
 
-pub static FILTER: Icon = Icon {
-    name: "sleeve-filter",
-    view: 16.0,
-    body: r#"<path d="M2.75 3.75H13.25L9.25 8.6V12.5L6.75 13.5V8.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/>"#,
-};
+pub static FILTER: Icon =
+    Icon { name: "sleeve-filter", view: 16.0, body: r#"<path d="M2.75 3.75H13.25L9.25 8.6V12.5L6.75 13.5V8.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/>"# };

@@ -82,24 +82,24 @@ pub fn build(s: &App, width: f32, k: &Kit) -> El {
         // 1 to 8...) come up here first, so they go to the same shortcuts as everywhere else.
         .on_key(|s: &mut App, ev: &rune::KeyEvent, tx: &mut Tx| crate::ui::on_key(s, ev, tx))
         .on_secondary_press(|_: &mut App, press, tx: &mut Tx| {
-        // Right-clicking a row that isn't selected selects it first, as Finder does, so the menu
-        // always acts on what's highlighted.
-        tx.element_at(press.x, press.y, move |s: &mut App, picked, tx| {
-            // On a column's header: that column's filter.
-            if let Some(col) = picked.as_ref().and_then(|p| column_of_path(p.path())) {
-                crate::ui::filters::header_pressed(s, &col, press, tx);
-                return;
-            }
-            if let Some(id) = picked.as_ref().and_then(|p| row_of_path(p.path()))
-                && !s.table.is_selected(&id)
-            {
-                s.table.clear_selection();
-                s.table.select(id);
-                s.sync_artwork();
-            }
-            crate::ui::menus::track_menu(s, press);
-        });
-    })
+            // Right-clicking a row that isn't selected selects it first, as Finder does, so the menu
+            // always acts on what's highlighted.
+            tx.element_at(press.x, press.y, move |s: &mut App, picked, tx| {
+                // On a column's header: that column's filter.
+                if let Some(col) = picked.as_ref().and_then(|p| column_of_path(p.path())) {
+                    crate::ui::filters::header_pressed(s, &col, press, tx);
+                    return;
+                }
+                if let Some(id) = picked.as_ref().and_then(|p| row_of_path(p.path()))
+                    && !s.table.is_selected(&id)
+                {
+                    s.table.clear_selection();
+                    s.table.select(id);
+                    s.sync_artwork();
+                }
+                crate::ui::menus::track_menu(s, press);
+            });
+        })
 }
 
 /// The column id in an element path inside the table's header: the segment after `header`.
@@ -191,15 +191,7 @@ fn stars(n: u8, k: &Kit) -> El {
 /// keys that mix well share a colour family.
 fn key_pill(label: String, name: String, ink: Color, k: &Kit) -> El {
     let font = rune::TextStyle { size: 11.0, ..k.ty.mono };
-    row()
-        .px(6.0)
-        .gap(5.0)
-        .h(18.0)
-        .center()
-        .radius(4.0)
-        .fill(ink.alpha(if k.dark { 0.16 } else { 0.14 }))
-        .child(text(label).font(font).color(ink))
-        .child(text(name).font(font).color(ink.alpha(0.7)))
+    row().px(6.0).gap(5.0).h(18.0).center().radius(4.0).fill(ink.alpha(if k.dark { 0.16 } else { 0.14 })).child(text(label).font(font).color(ink)).child(text(name).font(font).color(ink.alpha(0.7)))
 }
 
 /// A Camelot code ("8A", "8B") as a note name ("Am", "CMaj"). Flats everywhere except F#, the
@@ -246,11 +238,7 @@ pub fn camelot(key: &str, dark: bool) -> Option<(String, Color)> {
         };
         // Major C is 8B; each fifth up adds one. Minor A is 8A.
         let fifths = |pc: i32| (pc * 7).rem_euclid(12);
-        if minor {
-            (((fifths(pc) - fifths(9) + 7).rem_euclid(12) + 1) as u8, 'A')
-        } else {
-            (((fifths(pc) + 7).rem_euclid(12) + 1) as u8, 'B')
-        }
+        if minor { (((fifths(pc) - fifths(9) + 7).rem_euclid(12) + 1) as u8, 'A') } else { (((fifths(pc) + 7).rem_euclid(12) + 1) as u8, 'B') }
     };
     if !(1..=12).contains(&num) {
         return None;

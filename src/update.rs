@@ -79,10 +79,7 @@ pub fn this_build() -> Option<u32> {
 /// Whether this copy of Sleeve updates itself: a numbered release build on a Mac or Windows,
 /// not a headless test run, and not turned off with `SLEEVE_NO_UPDATES=1`.
 pub fn enabled() -> bool {
-    cfg!(any(target_os = "macos", windows))
-        && this_build().is_some()
-        && rune::tooling::headless_run().is_none()
-        && std::env::var_os("SLEEVE_NO_UPDATES").is_none_or(|v| v.is_empty() || v == "0")
+    cfg!(any(target_os = "macos", windows)) && this_build().is_some() && rune::tooling::headless_run().is_none() && std::env::var_os("SLEEVE_NO_UPDATES").is_none_or(|v| v.is_empty() || v == "0")
 }
 
 /// What the update card shows.
@@ -109,7 +106,9 @@ impl Status {
     pub fn build(&self) -> Option<u32> {
         match self {
             Status::Idle => None,
-            Status::Downloading { build, .. } | Status::Preparing { build } | Status::Failed { build, .. } | Status::Ready { build } | Status::Installing { build } | Status::Manual { build, .. } => Some(*build),
+            Status::Downloading { build, .. } | Status::Preparing { build } | Status::Failed { build, .. } | Status::Ready { build } | Status::Installing { build } | Status::Manual { build, .. } => {
+                Some(*build)
+            }
         }
     }
 }
@@ -1388,11 +1387,15 @@ mod tests {
         let first = Instant::now();
         let result = w.check();
         let said: Vec<_> = rx.try_iter().filter_map(|m| if let Msg::Status(s) = m { Some(s) } else { None }).collect();
-        eprintln!("first check took {:?}: {:?}", first.elapsed(), result.as_ref().err().map(|e| match e {
-            Error::Failed(w) => w.clone(),
-            Error::RateLimited(_) => "rate limited".into(),
-            Error::Interrupted => "interrupted".into(),
-        }));
+        eprintln!(
+            "first check took {:?}: {:?}",
+            first.elapsed(),
+            result.as_ref().err().map(|e| match e {
+                Error::Failed(w) => w.clone(),
+                Error::RateLimited(_) => "rate limited".into(),
+                Error::Interrupted => "interrupted".into(),
+            })
+        );
         eprintln!("said {} things, last {:?}", said.len(), said.last());
         eprintln!("{}", fs::read_to_string(dir.join("update.log")).unwrap_or_default());
         // Asking again sends the ETag, and a finished download isn't fetched twice.

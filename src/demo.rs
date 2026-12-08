@@ -9,12 +9,44 @@ use rusqlite::params;
 pub type DemoError = Box<dyn std::error::Error + Send + Sync>;
 
 const ARTISTS: &[&str] = &[
-    "Floating Points", "Four Tet", "Fred again..", "Overmono", "Bicep", "Peggy Gou", "Jamie xx", "Caribou",
-    "Ross From Friends", "Kettama", "Joy Orbison", "Romy", "Skee Mask", "DJ Seinfeld", "Bonobo", "Mall Grab",
+    "Floating Points",
+    "Four Tet",
+    "Fred again..",
+    "Overmono",
+    "Bicep",
+    "Peggy Gou",
+    "Jamie xx",
+    "Caribou",
+    "Ross From Friends",
+    "Kettama",
+    "Joy Orbison",
+    "Romy",
+    "Skee Mask",
+    "DJ Seinfeld",
+    "Bonobo",
+    "Mall Grab",
 ];
 const WORDS: &[&str] = &[
-    "Silhouette", "Pressure", "Afterglow", "Northern", "Tidal", "Ultraviolet", "Halcyon", "Static", "Drift",
-    "Mirage", "Kinetic", "Ember", "Lucid", "Undertow", "Satellite", "Paper", "Velvet", "Signal", "Daybreak", "Orbit",
+    "Silhouette",
+    "Pressure",
+    "Afterglow",
+    "Northern",
+    "Tidal",
+    "Ultraviolet",
+    "Halcyon",
+    "Static",
+    "Drift",
+    "Mirage",
+    "Kinetic",
+    "Ember",
+    "Lucid",
+    "Undertow",
+    "Satellite",
+    "Paper",
+    "Velvet",
+    "Signal",
+    "Daybreak",
+    "Orbit",
 ];
 const SUFFIX: &[&str] = &["", "", " (Extended Mix)", " (Dub)", " (VIP)", " (Original Mix)", " (Edit)"];
 const GENRES: &[&str] = &["House", "Techno", "UK Garage", "Breaks", "Electronica", "Deep House", "Drum & Bass"];
@@ -27,10 +59,7 @@ pub fn enrich(loc: &LibraryLocation, tracks: usize) -> Result<(), DemoError> {
     let now = "2026-01-01 00:00:00";
     let insert = |table: &str, col: &str, items: &[&str]| -> rusqlite::Result<()> {
         for (i, name) in items.iter().enumerate() {
-            c.execute(
-                &format!("INSERT INTO {table} (ID, {col}, UUID, created_at, updated_at) VALUES (?1, ?2, ?1, ?3, ?3)"),
-                params![format!("9{i:03}"), name, now],
-            )?;
+            c.execute(&format!("INSERT INTO {table} (ID, {col}, UUID, created_at, updated_at) VALUES (?1, ?2, ?1, ?3, ?3)"), params![format!("9{i:03}"), name, now])?;
         }
         Ok(())
     };
@@ -141,9 +170,7 @@ pub fn with_audio(loc: &LibraryLocation, dir: &std::path::Path, count: usize) ->
         synth_track(&path, 122.0 + i as f32 * 3.0, 0x1234 + i as u64)?;
         let name = path.to_string_lossy().into_owned();
         let db = rbl_db::Library::open(loc.clone(), OpenMode::ReadWrite)?;
-        db.connection()
-            .execute("UPDATE djmdContent SET FolderPath = ?1, FileNameL = ?2 WHERE ID = ?3", params![name, format!("demo-{i}.wav"), rbl_db::fixture::track_id(i)])
-            ?;
+        db.connection().execute("UPDATE djmdContent SET FolderPath = ?1, FileNameL = ?2 WHERE ID = ?3", params![name, format!("demo-{i}.wav"), rbl_db::fixture::track_id(i)])?;
         drop(db);
         let db = rbl_db::Library::open(loc.clone(), OpenMode::ReadOnly)?;
         let (index, _) = rbl_index::load(&db)?;

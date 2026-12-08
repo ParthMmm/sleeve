@@ -1,0 +1,1 @@
+# Empty on purpose: the rbl-* crates keep rustfmt's defaults until someone formats them.

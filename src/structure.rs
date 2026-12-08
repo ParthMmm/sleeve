@@ -167,9 +167,7 @@ fn boundaries(energy: &[[f64; 3]]) -> Option<Vec<usize>> {
     }
     // Phrases needn't count from bar 0 (a seven-bar intro puts every later phrase a bar early),
     // so the grid is laid where the peaks are and each peak snaps to it.
-    let peaks: Vec<usize> = (WINDOW..score.len())
-        .filter(|&b| score[b] > score[b - 1] && score.get(b + 1).is_none_or(|&next| score[b] >= next) && score[b] >= PEAK_SHARE * strongest)
-        .collect();
+    let peaks: Vec<usize> = (WINDOW..score.len()).filter(|&b| score[b] > score[b - 1] && score.get(b + 1).is_none_or(|&next| score[b] >= next) && score[b] >= PEAK_SHARE * strongest).collect();
     let shift = (16 - phrase_anchor(&peaks, &score)) % 16;
     let mut starts = vec![0];
     starts.extend(peaks.into_iter().filter_map(|b| snap(b + shift).checked_sub(shift).filter(|&s| s > 0 && s < n)));
@@ -223,11 +221,7 @@ fn merge_short(starts: &mut Vec<usize>, n: usize) {
 /// Labels the sections that start at `starts`. `None` when none is a drop.
 fn label(energy: &[[f64; 3]], starts: &[usize]) -> Option<Vec<Section>> {
     let n = energy.len();
-    let mut secs: Vec<Section> = starts
-        .iter()
-        .enumerate()
-        .map(|(i, &s)| Section { start_bar: s, bars: starts.get(i + 1).copied().unwrap_or(n) - s, label: Label::Section })
-        .collect();
+    let mut secs: Vec<Section> = starts.iter().enumerate().map(|(i, &s)| Section { start_bar: s, bars: starts.get(i + 1).copied().unwrap_or(n) - s, label: Label::Section }).collect();
     let m = |s: &Section| mean(&energy[s.start_bar..s.start_bar + s.bars]);
 
     for i in 1..secs.len() {
@@ -266,7 +260,7 @@ fn label(energy: &[[f64; 3]], starts: &[usize]) -> Option<Vec<Section>> {
 
 #[cfg(test)]
 mod tests {
-    use super::{bars, detect, snap, Label, Structure};
+    use super::{Label, Structure, bars, detect, snap};
     use rbl_anlz::Beat;
 
     /// A tuning aid, not a check: prints what `detect` makes of one track's analysis files.

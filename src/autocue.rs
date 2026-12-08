@@ -163,7 +163,10 @@ fn added(hot: usize, free: usize) -> String {
 enum TrackResult {
     Cued(String),
     /// Nothing to add; `full` when every pad was taken.
-    Nothing { line: String, full: bool },
+    Nothing {
+        line: String,
+        full: bool,
+    },
     NotAnalysed,
     NoGrid,
     Failed(String),
@@ -221,7 +224,11 @@ pub fn run(store: &Store, tracks: Vec<Track>, rep: &mut Reporter) -> Outcome {
                 rep.info(format!("\"{}\": {line}.", t.title));
             }
             TrackResult::Nothing { line, full } => {
-                if full { tally.full += 1 } else { tally.nothing += 1 }
+                if full {
+                    tally.full += 1
+                } else {
+                    tally.nothing += 1
+                }
                 rep.info(format!("\"{}\": {line}.", t.title));
             }
             TrackResult::NotAnalysed => {
@@ -290,7 +297,7 @@ fn one(store: &Store, t: &Track) -> TrackResult {
 
 #[cfg(test)]
 mod tests {
-    use super::{added, found, plan, summary, writes, CueWrite, PlannedCue, Tally};
+    use super::{CueWrite, PlannedCue, Tally, added, found, plan, summary, writes};
     use crate::deck::kind_of_slot;
     use crate::structure::{Label, Section, Structure};
 
@@ -301,11 +308,7 @@ mod tests {
 
     /// A structure from (start bar, label) pairs, each section running to the next.
     fn structure(total: usize, parts: &[(usize, Label)]) -> Structure {
-        let sections = parts
-            .iter()
-            .enumerate()
-            .map(|(i, &(start_bar, label))| Section { start_bar, bars: parts.get(i + 1).map_or(total, |p| p.0) - start_bar, label })
-            .collect();
+        let sections = parts.iter().enumerate().map(|(i, &(start_bar, label))| Section { start_bar, bars: parts.get(i + 1).map_or(total, |p| p.0) - start_bar, label }).collect();
         Structure { bar_ms: bars(total), sections }
     }
 

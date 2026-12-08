@@ -85,14 +85,14 @@ pub fn view(s: &App, cx: &mut Cx<App>) -> El {
     let n = s.analyse_rows().len();
     let fresh = s.selected_rows().is_empty();
     let analyse = Button::new(s.analyse_label())
-    .icon(&icons::WAVE)
-    .variant(ButtonVariant::Ghost)
-    .rolling("analyse-label")
-    .disabled(n == 0)
-    .help(if fresh { "Analyse the tracks here that have never been analysed" } else { "Analyse the selected tracks again, replacing their grids" })
-    .on_press(|s: &mut App| s.analyse())
-    .build(k)
-    .key("analyse");
+        .icon(&icons::WAVE)
+        .variant(ButtonVariant::Ghost)
+        .rolling("analyse-label")
+        .disabled(n == 0)
+        .help(if fresh { "Analyse the tracks here that have never been analysed" } else { "Analyse the selected tracks again, replacing their grids" })
+        .on_press(|s: &mut App| s.analyse())
+        .build(k)
+        .key("analyse");
     // The frame inset round the main pane. It also pushes the title bar row down.
     let frame = 8.0;
     let chrome = titlebar::build(s, cx, k, frame, &mut layer);
@@ -109,9 +109,7 @@ pub fn view(s: &App, cx: &mut Cx<App>) -> El {
         inspector = col().key("inspector-below-caption").w_full().h_full().pt(h).child(inspector);
     }
     let heading = text(title(s)).key("toolbar-title").font(k.ty.body_medium).color(c.text_base).truncate().shrink();
-    let toolbar = Toolbar::new()
-        .leading(heading)
-        .trailing(row().gap(8.0).center_y().child(analyse).child(filter).child(search).child(inspector_toggle).children(clear_caption));
+    let toolbar = Toolbar::new().leading(heading).trailing(row().gap(8.0).center_y().child(analyse).child(filter).child(search).child(inspector_toggle).children(clear_caption));
 
     let split = SplitView::new(main)
         .sidebar(&s.sidebar, |s: &mut App| &mut s.sidebar, sidebar::build(s, k))
@@ -278,7 +276,9 @@ fn empty(s: &App, k: &Kit) -> El {
     }
     let (head, tip) = match s.browse {
         _ if searching => ("Nothing matches your search".to_owned(), "Try fewer words, or clear the search.".to_owned()),
-        Browse::Playlist(_) if s.drop_playlist().is_some() => ("This playlist is empty".to_owned(), "Drag songs here from Finder, or right-click songs in your collection and choose Add to.".to_owned()),
+        Browse::Playlist(_) if s.drop_playlist().is_some() => {
+            ("This playlist is empty".to_owned(), "Drag songs here from Finder, or right-click songs in your collection and choose Add to.".to_owned())
+        }
         Browse::Playlist(_) => ("Nothing in here yet".to_owned(), String::new()),
         Browse::Collection => ("Your library is empty".to_owned(), "Drag songs or folders here from Finder to add them.".to_owned()),
     };

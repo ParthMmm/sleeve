@@ -29,12 +29,7 @@ pub fn tracks(index: &Index, rows: &[Row]) -> Vec<Track> {
     rows.iter()
         .map(|&r| {
             let i = r as usize;
-            Track {
-                id: index.ids[i].to_string(),
-                title: index.title.get(i).to_owned(),
-                path: index.folder_path.get(i).to_owned(),
-                analysis_path: index.analysis_path.get(i).to_owned(),
-            }
+            Track { id: index.ids[i].to_string(), title: index.title.get(i).to_owned(), path: index.folder_path.get(i).to_owned(), analysis_path: index.analysis_path.get(i).to_owned() }
         })
         .collect()
 }
@@ -288,12 +283,7 @@ fn save(store: &Store, t: &Track, analysis: &rbl_analysis::Analysis, waves: &rbl
     let dat = rbl_anlz::resolve(share, &relative);
     let paths = [dat.clone(), rbl_anlz::sibling(&dat, "EXT"), rbl_anlz::sibling(&dat, "2EX")];
     let existing: Vec<Option<rbl_anlz::Anlz>> = paths.iter().map(|p| rbl_anlz::Anlz::read(p).ok()).collect();
-    let beats: Vec<rbl_anlz::Beat> = analysis
-        .tempo
-        .beats
-        .iter()
-        .map(|b| rbl_anlz::Beat { beat_number: b.beat_number, tempo_x100: b.tempo_x100, time_ms: b.time_ms })
-        .collect();
+    let beats: Vec<rbl_anlz::Beat> = analysis.tempo.beats.iter().map(|b| rbl_anlz::Beat { beat_number: b.beat_number, tempo_x100: b.tempo_x100, time_ms: b.time_ms }).collect();
     let files = rbl_anlz::author_with_rekordbox_waves(
         &rbl_anlz::share_tree_ppth(&t.path),
         &beats,

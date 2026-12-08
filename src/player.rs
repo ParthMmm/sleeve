@@ -10,6 +10,9 @@ use std::time::Instant;
 use rbl_deck::{Deck, DeckEvent, Engine};
 use rune::Waker;
 
+/// The audio output a worker is opening, and its log, or why it couldn't.
+type Opening = Receiver<Result<(Engine, Receiver<String>), rbl_deck::DeckError>>;
+
 #[derive(Default)]
 pub struct Player {
     engine: Option<Engine>,
@@ -27,7 +30,7 @@ pub struct Player {
     pub pos: f64,
     pub error: Option<String>,
     /// The audio output while a worker opens it, and a play asked for before it was ready.
-    opening: Option<Receiver<Result<(Engine, Receiver<String>), rbl_deck::DeckError>>>,
+    opening: Option<Opening>,
     queued: Option<(String, PathBuf, Option<f64>)>,
     waker: Option<Waker>,
     /// The deck's track is coming down from iCloud and will play when it lands.
@@ -88,7 +91,7 @@ impl Anchor {
         if !self.moving || total_ms <= 0.0 {
             return self.pos;
         }
-        (self.pos + self.at.elapsed().as_secs_f64() * 1000.0 / total_ms).min(1.0)
+        (self.pos + crate::clock::since(self.at) * 1000.0 / total_ms).min(1.0)
     }
 }
 
@@ -417,7 +420,9 @@ mod probe {
         let e = rbl_deck::Engine::new(&sink).unwrap();
         e.load_as(rbl_deck::Deck::A, std::path::Path::new(&path), 1);
         for _ in 0..50 {
-            if e.snapshot().a.loaded { break }
+            if e.snapshot().a.loaded {
+                break;
+            }
             std::thread::sleep(std::time::Duration::from_millis(50));
         }
         e.seek_ms(rbl_deck::Deck::A, 60_000.0);
@@ -425,7 +430,16 @@ mod probe {
         for _ in 0..8 {
             std::thread::sleep(std::time::Duration::from_millis(250));
             let s = e.snapshot();
-            println!("pos {} playing {} rate {} gain {} peaks {:?} rms {:?} health {:?}", s.a.position_frames, s.a.playing, s.sample_rate, e.master().gain(), e.master().peaks(), e.master().rms(), e.audio_health());
+            println!(
+                "pos {} playing {} rate {} gain {} peaks {:?} rms {:?} health {:?}",
+                s.a.position_frames,
+                s.a.playing,
+                s.sample_rate,
+                e.master().gain(),
+                e.master().peaks(),
+                e.master().rms(),
+                e.audio_health()
+            );
         }
     }
 }

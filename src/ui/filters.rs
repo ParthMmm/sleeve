@@ -57,39 +57,22 @@ pub fn popover(s: &App, k: &Kit, layer: &mut Vec<El>) {
     let c = &k.c;
     let on = s.filters.is_on(&column);
     let clear_col = column.clone();
-    let head = row()
-        .w_full()
-        .center_y()
-        .child(text(format!("Filter by {}", title_of(&column).to_lowercase())).font(k.ty.ui_medium).color(c.text_base))
-        .child(spacer())
-        .child(
-            Button::new("Clear")
-                .variant(ButtonVariant::Ghost)
-                .control_size(ControlSize::Small)
-                .disabled(!on)
-                .on_press(move |s: &mut App| s.clear_filter(&clear_col))
-                .build(k)
-                .key("filter-clear"),
+    let head =
+        row().w_full().center_y().child(text(format!("Filter by {}", title_of(&column).to_lowercase())).font(k.ty.ui_medium).color(c.text_base)).child(spacer()).child(
+            Button::new("Clear").variant(ButtonVariant::Ghost).control_size(ControlSize::Small).disabled(!on).on_press(move |s: &mut App| s.clear_filter(&clear_col)).build(k).key("filter-clear"),
         );
     let body = if column == "bpm" { bpm_body(s, k) } else { values_body(s, &column, k) };
-    let surface = popover::raised(k, col().key("filter-popover").w(280.0).max_h(460.0).min_h(0.0).padding(12.0).gap(10.0).child(head).child(body), k.radius.md)
-        .modal(true, |s: &mut App| s.filter_open = None);
+    let surface =
+        popover::raised(k, col().key("filter-popover").w(280.0).max_h(460.0).min_h(0.0).padding(12.0).gap(10.0).child(head).child(body), k.radius.md).modal(true, |s: &mut App| s.filter_open = None);
     // Under the column's header when it's on screen, else under the Filter button.
-    let anchor = if s.shown_columns.borrow().iter().any(|c| *c == column) { column.as_str() } else { "filter-button" };
+    let anchor = if s.shown_columns.borrow().contains(&column) { column.as_str() } else { "filter-button" };
     layer.push(popover::anchored(k, surface, anchor, Placement::BottomStart, 4.0));
 }
 
 /// A search box and a checkbox for each value, with how many tracks have it.
 fn values_body(s: &App, column: &str, k: &Kit) -> El {
     let c = &k.c;
-    let search = TextInput::new(&s.filter_search)
-        .placeholder("Search")
-        .leading_icon(&icons::SEARCH)
-        .width(None)
-        .on_edit(|s: &mut App| &mut s.filter_search)
-        .build(k)
-        .key("filter-search")
-        .w_full();
+    let search = TextInput::new(&s.filter_search).placeholder("Search").leading_icon(&icons::SEARCH).width(None).on_edit(|s: &mut App| &mut s.filter_search).build(k).key("filter-search").w_full();
     let needle = s.filter_search.text.trim().to_lowercase();
     let picked = s.filters.picks.get(column);
     let matching: Vec<(String, usize)> = s.filter_values(column).into_iter().filter(|(v, _)| needle.is_empty() || label(column, v).to_lowercase().contains(&needle)).collect();

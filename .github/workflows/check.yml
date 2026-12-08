@@ -1,0 +1,28 @@
+# Runs the gate, scripts/check, on every push to main and every pull request: format and code shape of src/,
+# Rune's pins, clippy with no warnings, and every test, the scene goldens among them.
+# Goldens are made on a Mac, so this runs on one too.
+
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: check
+      - run: scripts/check

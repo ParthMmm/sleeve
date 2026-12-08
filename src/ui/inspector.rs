@@ -4,8 +4,8 @@ use rune::{El, col, el, row, spacer, text};
 use rune_kit::Kit;
 
 use crate::app::App;
-use crate::metadata::Field;
 use crate::library;
+use crate::metadata::Field;
 use crate::ui::{icons, tracks};
 
 const ART: f32 = 268.0;
@@ -31,12 +31,7 @@ pub fn build(s: &App, wave_size: Option<[f32; 2]>, k: &Kit) -> El {
 
     let art = match &s.artwork {
         Some((row_ix, img)) if *row_ix == r => el().size(ART, ART).radius(k.radius.lg).fill(c.layer_02).pixels(img.pixels()),
-        _ => el()
-            .size(ART, ART)
-            .radius(k.radius.lg)
-            .linear_gradient(2.4, &[(0.0, c.layer_02), (1.0, c.layer_04)])
-            .center()
-            .child(rune::icon(&icons::COLLECTION, 40.0).color(c.icon_faint)),
+        _ => el().size(ART, ART).radius(k.radius.lg).linear_gradient(2.4, [(0.0, c.layer_02), (1.0, c.layer_04)]).center().child(rune::icon(&icons::COLLECTION, 40.0).color(c.icon_faint)),
     };
 
     // Title and artist edit in place on a double click, as the fields below do.
@@ -49,11 +44,7 @@ pub fn build(s: &App, wave_size: Option<[f32; 2]>, k: &Kit) -> El {
         let id = id.clone();
         text(value).key(key).font(font).color(ink).wrap().help("Double-click to edit").on_double_press(move |s: &mut App| s.start_edit(&id, field, true))
     };
-    let heading = col()
-        .gap(2.0)
-        .w_full()
-        .child(editable(Field::Title, "insp-title", k.ty.body_medium, c.text_base))
-        .child(editable(Field::Artist, "insp-artist", k.ty.ui, c.text_muted));
+    let heading = col().gap(2.0).w_full().child(editable(Field::Title, "insp-title", k.ty.body_medium, c.text_base)).child(editable(Field::Artist, "insp-artist", k.ty.ui, c.text_muted));
 
     let mut stats = row().gap(8.0).w_full();
     stats = stats.child(stat("BPM", library::bpm(f.bpm_x100), k));
@@ -117,21 +108,14 @@ fn wave(s: &App, unanalysed: bool, size: Option<[f32; 2]>, k: &Kit) -> El {
     let frame = el().key("insp-wave").w_full().h(WAVE_H).radius(k.radius.md).fill(if unanalysed { c.layer_01 } else { screen }).border(1.0, c.border_muted).clip_rounded(k.radius.md);
     if unanalysed {
         return frame.child(
-            row()
-                .w_full()
-                .h_full()
-                .px(12.0)
-                .center_y()
-                .justify_between()
-                .child(text("Not analysed yet").font(k.ty.small).color(c.text_faint))
-                .child(
-                    rune_kit::Button::new("Analyse")
-                        .variant(rune_kit::ButtonVariant::Neutral)
-                        .control_size(rune_kit::ControlSize::Small)
-                        .on_press(|s: &mut App| s.analyse_focused())
-                        .build(k)
-                        .key("insp-analyse"),
-                ),
+            row().w_full().h_full().px(12.0).center_y().justify_between().child(text("Not analysed yet").font(k.ty.small).color(c.text_faint)).child(
+                rune_kit::Button::new("Analyse")
+                    .variant(rune_kit::ButtonVariant::Neutral)
+                    .control_size(rune_kit::ControlSize::Small)
+                    .on_press(|s: &mut App| s.analyse_focused())
+                    .build(k)
+                    .key("insp-analyse"),
+            ),
         );
     }
     let Some((row_ix, generation, px)) = &s.wave else { return frame };
@@ -164,8 +148,20 @@ fn wave(s: &App, unanalysed: bool, size: Option<[f32; 2]>, k: &Kit) -> El {
     let play = row()
         .key("insp-play")
         .role("button")
-        .label(if downloading { "Downloading from iCloud" } else if playing { "Pause" } else { "Play" })
-        .help(if downloading { "Downloading from iCloud. It plays when it's down." } else if playing { "Pause · Space" } else { "Play · Space" })
+        .label(if downloading {
+            "Downloading from iCloud"
+        } else if playing {
+            "Pause"
+        } else {
+            "Play"
+        })
+        .help(if downloading {
+            "Downloading from iCloud. It plays when it's down."
+        } else if playing {
+            "Pause · Space"
+        } else {
+            "Play · Space"
+        })
         .focusable(true)
         .size(28.0, 28.0)
         .radius(6.0)
@@ -208,11 +204,16 @@ fn cues(s: &App, r: rbl_index::Row, k: &Kit) -> El {
             CueItem { mark, name: format!("memory cue {}", i + 1), cue }
         })
         .collect();
-    col()
-        .w_full()
-        .gap(16.0)
-        .child(cue_list(s, r, "Hot cues", "insp-hot", hot, 8, "None yet. Put the track on the deck and press 1 to 8 to set one.", k))
-        .child(cue_list(s, r, "Memory cues", "insp-mem", memory, crate::deck::MAX_MEMORY_CUES, "None yet. Put the track on the deck and press C to save one.", k))
+    col().w_full().gap(16.0).child(cue_list(s, r, "Hot cues", "insp-hot", hot, 8, "None yet. Put the track on the deck and press 1 to 8 to set one.", k)).child(cue_list(
+        s,
+        r,
+        "Memory cues",
+        "insp-mem",
+        memory,
+        crate::deck::MAX_MEMORY_CUES,
+        "None yet. Put the track on the deck and press C to save one.",
+        k,
+    ))
 }
 
 /// One cue in a list: its mark (a lettered flag or a numbered triangle), what to call it, and

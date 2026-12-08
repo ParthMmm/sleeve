@@ -14,9 +14,9 @@
 
 use std::io::Write as _;
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use rune::Waker;
@@ -171,7 +171,7 @@ impl Logger {
         self.log(Level::Error, text.into());
     }
     fn log(&self, level: Level, text: String) {
-        let line = LogLine { clock: clock(), secs: self.started.elapsed().as_secs_f64(), level, text };
+        let line = LogLine { clock: clock(), secs: crate::clock::since(self.started), level, text };
         self.file.write(self.id, self.kind, &line);
         if self.tx.send(Event::Log { id: self.id, line }).is_ok()
             && let Some(w) = &self.waker
@@ -198,9 +198,11 @@ pub enum Phase {
     /// Stop was pressed and the worker hasn't finished winding down yet.
     Stopping,
     /// Finished, at this many seconds on the app clock.
-    Done { outcome: Outcome, at: f64 },
+    Done {
+        outcome: Outcome,
+        at: f64,
+    },
 }
-
 
 #[derive(Clone, Debug)]
 pub struct Job {
@@ -340,7 +342,7 @@ impl Jobs {
     fn note(&mut self, id: JobId, level: Level, text: String) {
         let file = self.file.clone();
         if let Some(j) = self.list.iter_mut().find(|j| j.id == id) {
-            let line = LogLine { clock: clock(), secs: j.started.elapsed().as_secs_f64(), level, text };
+            let line = LogLine { clock: clock(), secs: crate::clock::since(j.started), level, text };
             file.write(id, j.kind, &line);
             j.push(line);
         }
@@ -357,7 +359,6 @@ impl Jobs {
         self.list.iter().find(|j| j.id == id)
     }
 
-
     /// Starts `work` on its own thread. Whatever it returns becomes the job's outcome. If it
     /// panics, the job fails with a message rather than taking the app down.
     pub fn spawn<F>(&mut self, kind: JobKind, title: impl Into<String>, work: F) -> JobId
@@ -369,18 +370,7 @@ impl Jobs {
         let cancel = CancelToken::default();
         let title = title.into();
         let started = Instant::now();
-        self.list.push(Job {
-            id,
-            kind,
-            title: title.clone(),
-            detail: String::new(),
-            done: 0,
-            total: None,
-            phase: Phase::Running,
-            log: Vec::new(),
-            started,
-            cancel: cancel.clone(),
-        });
+        self.list.push(Job { id, kind, title: title.clone(), detail: String::new(), done: 0, total: None, phase: Phase::Running, log: Vec::new(), started, cancel: cancel.clone() });
         self.note(id, Level::Info, format!("Started: {title}"));
         let log = self.logger(id, kind, started);
         let mut rep = Reporter { id, tx: self.tx.clone(), waker: self.waker.clone(), cancel, last: None, log };
@@ -472,7 +462,7 @@ impl Jobs {
 
     fn finish(&mut self, id: JobId, outcome: Outcome, now: f64) {
         if let Some(j) = self.get(id) {
-            let took = j.started.elapsed().as_secs_f64();
+            let took = crate::clock::since(j.started);
             let (level, how, m) = match &outcome {
                 Outcome::Completed(m) => (Level::Info, "Finished", m),
                 Outcome::Stopped(m) => (Level::Info, "Stopped", m),
@@ -502,8 +492,10 @@ impl Jobs {
 
 /// The local time of day, "14:12:15.123".
 fn clock() -> String {
-    let (tm, ms) = local_now();
-    format!("{:02}:{:02}:{:02}.{ms:03}", tm.tm_hour, tm.tm_min, tm.tm_sec)
+    crate::clock::time_of_day(|| {
+        let (tm, ms) = local_now();
+        format!("{:02}:{:02}:{:02}.{ms:03}", tm.tm_hour, tm.tm_min, tm.tm_sec)
+    })
 }
 
 /// The local date, "2026-11-07".
@@ -545,9 +537,13 @@ fn local_now() -> (Tm, u32) {
     // SAFETY: both pointers are to live locals of the right type, and both functions are
     // thread-safe. Windows' `tm` is just the first nine fields, so the rest stay zero.
     #[cfg(not(windows))]
-    unsafe { localtime_r(&secs, &mut tm) };
+    unsafe {
+        localtime_r(&secs, &mut tm)
+    };
     #[cfg(windows)]
-    unsafe { _localtime64_s(&mut tm, &secs) };
+    unsafe {
+        _localtime64_s(&mut tm, &secs)
+    };
     (tm, now.subsec_millis())
 }
 

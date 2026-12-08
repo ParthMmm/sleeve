@@ -101,11 +101,7 @@ pub fn build(s: &App, k: &Kit) -> El {
             .on_press(move |s: &mut App| s.eject(mount.clone()))
             .build(k)
             .key(format!("nav-eject-{}", d.mount.display()));
-        row = if busy {
-            row.trailing(rune_kit::Spinner::new().size(12.0).build(k))
-        } else {
-            row.detail(format!("{} free", bytes(d.free_bytes))).trailing(eject)
-        };
+        row = if busy { row.trailing(rune_kit::Spinner::new().size(12.0).build(k)) } else { row.detail(format!("{} free", bytes(d.free_bytes))).trailing(eject) };
         let tracks = d.export.as_ref().map_or(0, |e| e.tracks);
         let help = if tracks > 0 { format!("{} · {tracks} tracks exported", d.file_system) } else { d.file_system.clone() };
         let mount = d.mount.clone();
@@ -128,13 +124,19 @@ pub fn build(s: &App, k: &Kit) -> El {
 fn bytes(b: u64) -> String {
     const GB: f64 = 1_000_000_000.0;
     let g = b as f64 / GB;
-    if g >= 10.0 { format!("{g:.0} GB") } else if g >= 1.0 { format!("{g:.1} GB") } else { format!("{:.0} MB", b as f64 / 1_000_000.0) }
+    if g >= 10.0 {
+        format!("{g:.0} GB")
+    } else if g >= 1.0 {
+        format!("{g:.1} GB")
+    } else {
+        format!("{:.0} MB", b as f64 / 1_000_000.0)
+    }
 }
 
 pub fn thousands(n: usize) -> String {
     let d = n.to_string();
     d.chars().enumerate().fold(String::new(), |mut out, (i, ch)| {
-        if i > 0 && (d.len() - i) % 3 == 0 {
+        if i > 0 && (d.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(ch);

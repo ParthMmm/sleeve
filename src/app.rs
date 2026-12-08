@@ -410,7 +410,8 @@ impl App {
                 // The job's chip carries the error either way; the deck shows it too if it was
                 // showing this track.
                 Some(crate::jobs::Phase::Done { outcome: crate::jobs::Outcome::Failed(why), .. }) if shown => self.player.error = Some(why),
-                Some(crate::jobs::Phase::Done { outcome: crate::jobs::Outcome::Failed(_) | crate::jobs::Outcome::Stopped(_), .. } | crate::jobs::Phase::Running | crate::jobs::Phase::Stopping) | None => {}
+                Some(crate::jobs::Phase::Done { outcome: crate::jobs::Outcome::Failed(_) | crate::jobs::Outcome::Stopped(_), .. } | crate::jobs::Phase::Running | crate::jobs::Phase::Stopping)
+                | None => {}
             }
         }
         self.take_created(&finished);
@@ -488,7 +489,7 @@ impl App {
         ((at / 1000.0) as u32, ((total - at) / 1000.0).max(0.0) as u32, grid.0, grid.1)
     }
 
-    fn land(&mut self, result: Result<Loaded, library::LoadError>) {
+    pub(crate) fn land(&mut self, result: Result<Loaded, library::LoadError>) {
         self.lib = match result {
             Ok(l) => LibState::Ready(l),
             Err(e) => LibState::Failed(e.to_string()),
@@ -635,9 +636,10 @@ impl App {
             return;
         }
         self.activity_open = true;
-        let troubled = self.jobs.get(id).is_some_and(|j| {
-            matches!(j.phase, crate::jobs::Phase::Done { outcome: crate::jobs::Outcome::Failed(_), .. }) || j.log.iter().any(|l| l.level == crate::jobs::Level::Error)
-        });
+        let troubled = self
+            .jobs
+            .get(id)
+            .is_some_and(|j| matches!(j.phase, crate::jobs::Phase::Done { outcome: crate::jobs::Outcome::Failed(_), .. }) || j.log.iter().any(|l| l.level == crate::jobs::Level::Error));
         if troubled {
             self.log_open = Some(id);
         }
@@ -655,9 +657,8 @@ impl App {
         self.drop_over = None;
         let Some(l) = self.loaded() else { return };
         let store = l.store.clone();
-        let target = playlist
-            .and_then(|id| self.tree.iter().find(|n| n.id == id && n.kind == crate::library::PlaylistKind::Playlist))
-            .map(|n| crate::import::Target { id: n.id, name: n.name.clone() });
+        let target =
+            playlist.and_then(|id| self.tree.iter().find(|n| n.id == id && n.kind == crate::library::PlaylistKind::Playlist)).map(|n| crate::import::Target { id: n.id, name: n.name.clone() });
         let added = crate::import::Added::default();
         let out = added.clone();
         let title = target.as_ref().map_or_else(|| "Adding songs".to_owned(), |t| format!("Adding songs to {}", t.name));

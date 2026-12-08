@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Checks that every Rune dependency and [patch.crates-io] entry in Cargo.toml and Cargo.lock
+# shares one URL and one rev, with Rune's own scripts/check_rune_pins.py from the checkout Cargo
+# fetched for the pinned rev. Needs no network once `cargo fetch` has run.
+# Usage: scripts/check-rune-pins
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# Offline first; online if that fails, with its errors shown when it fails too.
+manifest=$(cargo metadata --format-version 1 --locked --offline 2>/dev/null || cargo metadata --format-version 1 --locked) || {
+  echo "cargo metadata failed" >&2
+  exit 1
+}
+rune=$(python3 -I -c 'import json, sys
+pkgs = json.load(sys.stdin)["packages"]
+rune = next((p["manifest_path"] for p in pkgs if p["name"] == "rune" and (p.get("source") or "").startswith("git+")), None)
+if rune is None:
+    sys.exit("no git dependency named rune in cargo metadata; is Rune still pinned by git URL and rev?")
+print(rune)' <<<"$manifest")
+root=$(dirname "$(dirname "$(dirname "$rune")")")
+if [ ! -f "$root/scripts/check_rune_pins.py" ]; then
+  echo "Rune's checkout at $root has no scripts/check_rune_pins.py; the pinned rev may predate it" >&2
+  exit 1
+fi
+python3 -I "$root/scripts/check_rune_pins.py" --rune-manifest "$root/Cargo.toml"
