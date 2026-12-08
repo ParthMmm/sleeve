@@ -1,0 +1,4 @@
+# Lines run long here: a view is one builder chain. Up to 200 columns keeps most on one line.
+# The crates under crates/ are not formatted yet; scripts/check runs `cargo fmt -p sleeve`.
+max_width = 200
+use_small_heuristics = "Max"
